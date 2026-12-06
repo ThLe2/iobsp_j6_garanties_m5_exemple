@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — investir sans hypothéquer</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 6 — MODULE 5</div><h1>Exemple commenté — investir sans hypothéquer</h1><p class="sous">Le dossier de Brigitte Caron : nantir une assurance-vie, et dire ce que cela implique</p></div></header>
+<main class="wrap">
+<p>Le nantissement d'une épargne séduit : on garantit le prêt sans toucher à son placement ni à sa maison. Cet exemple montre comment le proposer honnêtement — avec ses trois contreparties.</p>
+<div class="enc"><span class="t">LA SITUATION</span><p><b>Brigitte Caron</b>, 55 ans, cadre, veut financer un investissement locatif de <b>150 000 €</b> sans hypothéquer sa résidence principale. Elle détient un contrat d'assurance-vie de <b>90 000 €</b>, investi pour moitié en fonds en euros et pour moitié en unités de compte. Elle a désigné ses deux enfants comme bénéficiaires ; l'aîné a <b>accepté</b> le bénéfice du contrat il y a trois ans.</p><p><i>Dossier fictif, à usage pédagogique.</i></p></div>
+
+<h2>1 · La bonne qualification</h2>
+<div class="cols c2"><div><div class="enc ok"><span class="t">NANTISSEMENT</span><p>Brigitte n'affecte pas un objet mais un <b>droit contre l'assureur</b> : un bien meuble <b>incorporel</b> (art. 2355 du code civil).</p></div></div><div><div class="enc al"><span class="t">PAS UN GAGE</span><p>Le gage porte sur un bien meuble <b>corporel</b> — un véhicule, du matériel. Le critère tient en un mot : corporel ou incorporel.</p></div></div></div>
+
+<h2>2 · Les formalités</h2>
+<table><thead><tr><th>Étape</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><td><b>Un écrit</b> (avenant au contrat ou acte de nantissement)</td><td>Le nantissement de créance est conclu par écrit, à peine de nullité (art. 2356)</td></tr>
+<tr><td><b>L'information de l'assureur</b></td><td>Pour lui être opposable, le nantissement doit lui être notifié, ou il intervient à l'acte (art. 2362)</td></tr>
+<tr><td><b>L'accord du fils aîné</b></td><td>Il a accepté le bénéfice du contrat avant le nantissement : son accord est nécessaire (C. assur., art. L. 132-10)</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">LE DÉTAIL QUI COMPTE</span><p>Sans l'accord du bénéficiaire acceptant, le dossier bloque. C'est la question à poser <b>dès le premier rendez-vous</b> : « un bénéficiaire a-t-il accepté le contrat ? »</p></div>
+
+<h2>3 · Les trois contreparties à annoncer</h2>
+<div class="cols c2"><div><div class="enc"><h3>1. Une épargne indisponible</h3><p>Le contrat reste à Brigitte et continue de produire. Mais tant que le prêt court, un <b>rachat</b> suppose l'accord du prêteur, et la convention peut encadrer les arbitrages.</p></div></div><div><div class="enc"><h3>2. Une couverture partielle</h3><p>90 000 € de contrat pour un prêt de 150 000 € : <b>60 000 €</b> ne sont pas couverts. Le prêteur peut exiger une garantie complémentaire.</p></div></div></div>
+<div class="enc"><h3>3. Une valeur qui peut baisser</h3><p>La moitié du contrat est en <b>unités de compte</b>, sans garantie en capital. Si les marchés baissent, la couverture diminue, et la convention peut prévoir un complément.</p></div>
+
+<h2>4 · Le coût</h2>
+<p>Pas de publicité hypothécaire : ni taxe de publicité foncière, ni mainlevée hypothécaire. Mais le nantissement n'est pas gratuit par principe : un acte, une notification, et des frais éventuels selon le contrat et le prêteur. À faire chiffrer.</p>
+
+<h2>5 · Ce que vous dites à Brigitte</h2>
+<div class="enc ci"><span class="t">FACE CLIENT</span><p>« Votre assurance-vie peut garantir votre prêt sans que vous hypothéquiez votre maison, et elle continuera de produire. En contrepartie, vous ne pourrez plus y faire de rachat sans l'accord de la banque tant que le prêt court. Elle ne couvre que 90 000 € sur 150 000 € : la banque demandera sans doute un complément. Et comme une partie est en unités de compte, sa valeur peut bouger. Enfin, votre fils ayant accepté le contrat, il devra donner son accord. »</p></div>
+<p class="src">Sources vérifiées au 04/12/2026 : code civil, art. 2333, 2337, 2355, 2356, 2362, 2363 · code des assurances, art. L. 132-9 et L. 132-10.</p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
